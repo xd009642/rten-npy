@@ -1,0 +1,8 @@
+[package]
+name = "rten-npy"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+npyz = "0.9.1"
+rten-tensor = "0.24.0"
