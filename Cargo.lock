@@ -463,11 +463,7 @@ dependencies = [
 [[package]]
 name = "rten-base"
 version = "0.24.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2738cf8bb4c27f828ac788d01ccf4e367e8e773cfec6851f81851b5211de6a79"
-dependencies = [
- "rayon",
-]
+source = "git+https://github.com/robertknight/rten.git#17fa4f0c446323f81fe8e06f3daa98758c29c86c"
 
 [[package]]
 name = "rten-npy"
@@ -478,13 +474,22 @@ dependencies = [
 ]
 
 [[package]]
-name = "rten-tensor"
+name = "rten-parallel"
 version = "0.24.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "05dc744a270aa32d154f1a3df8e48740ccc1be9dfbcf23295ada66d83aa98de6"
+source = "git+https://github.com/robertknight/rten.git#17fa4f0c446323f81fe8e06f3daa98758c29c86c"
 dependencies = [
  "rayon",
  "rten-base",
+]
+
+[[package]]
+name = "rten-tensor"
+version = "0.24.0"
+source = "git+https://github.com/robertknight/rten.git#17fa4f0c446323f81fe8e06f3daa98758c29c86c"
+dependencies = [
+ "rayon",
+ "rten-base",
+ "rten-parallel",
  "smallvec",
  "typeid",
 ]

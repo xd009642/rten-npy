@@ -1,7 +1,10 @@
 [package]
 name = "rten-npy"
-version = "0.1.0"
 edition = "2024"
+version = "0.1.0"
+description = "Numpy format support for the Rten machine learning runtime"
+license = "MIT OR Apache-2.0"
+resolver = "2"
 
 [features]
 default = []
@@ -9,4 +12,4 @@ npz = ["npyz/npz"]
 
 [dependencies]
 npyz = "0.9.1"
-rten-tensor = "0.24.0"
+rten-tensor = { git = "https://github.com/robertknight/rten.git" }
