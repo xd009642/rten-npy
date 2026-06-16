@@ -139,6 +139,15 @@ mod tests {
         assert_eq!(err.kind(), io::ErrorKind::InvalidData);
     }
 
+    /// Covers the rank-2 boundary in Fortran-to-row-major conversion. The
+    /// input is the Fortran flat representation of `[[1, 2, 3], [4, 5, 6]]`.
+    #[test]
+    fn fortran_order_to_row_major_converts_rank_2_data() {
+        let converted = fortran_order_to_row_major(vec![1, 4, 2, 5, 3, 6], &[2, 3]);
+
+        assert_eq!(converted, [1, 2, 3, 4, 5, 6]);
+    }
+
     /// Checks that equivalent NumPy-generated C-order and Fortran-order files
     /// decode to the same row-major tensor.
     #[test]
